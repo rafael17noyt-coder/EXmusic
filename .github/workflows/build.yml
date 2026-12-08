@@ -29,18 +29,27 @@ jobs:
           accept-android-sdk-licenses: true
           packages: platform-tools
 
-      - name: Instalar SDK 35
+      - name: Instalar herramientas Android
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extraer proyecto
-        run: unzip -q EXMusic-proyecto.zip -d source
+      - name: Comprobar ZIP
+        run: |
+          ls -lh
+          test -f "EXMusic-proyecto (1).zip"
+
+      - name: Extraer proyecto corregido
+        run: |
+          unzip -q "EXMusic-proyecto (1).zip" -d source
+          ls source/EXMusic
 
       - name: Compilar APK
-        run: gradle -p source/EXMusic :app:assembleDebug
+        run: |
+          gradle -p source/EXMusic :app:assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: EXMusic-APK
           path: source/EXMusic/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
