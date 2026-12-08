@@ -25,18 +25,21 @@ jobs:
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
 
-      - name: Instalar herramientas Android
+      - name: Aceptar licencias
+        run: yes | sdkmanager --licenses
+
+      - name: Instalar herramientas
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Extraer EXMusic
-        run: |
-          unzip -q EXMusic-proyecto.zip -d source
+      - name: Extraer proyecto
+        run: unzip -q EXMusic-proyecto.zip -d source
 
       - name: Compilar APK
-        run: |
-          gradle -p source/EXMusic :app:assembleDebug
+        run: gradle -p source/EXMusic :app:assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
